@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine's Day Scarlet Luna Lazarte</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        font-family: 'Poppins', sans-serif;
+        text-align: center;
+        overflow: hidden;
+        color: white;
+        cursor: pointer;
+    }
+
+    h1 {
+        font-size: 50px;
+        margin-bottom: 20px;
+        animation: glow 2s infinite alternate;
+    }
+
+    .typing {
+        font-size: 32px;
+        border-right: 3px solid white;
+        white-space: nowrap;
+        overflow: hidden;
+        width: 0;
+        animation: typing 4s steps(22, end) forwards,
+                   blink 0.8s infinite;
+    }
+
+    @keyframes typing {
+        from { width: 0 }
+        to { width: 22ch }
+    }
+
+    @keyframes blink {
+        50% { border-color: transparent; }
+    }
+
+    @keyframes glow {
+        from {
+            text-shadow: 0 0 10px #fff, 0 0 20px #ff4d6d;
+        }
+        to {
+            text-shadow: 0 0 20px #fff, 0 0 40px #ff1e56;
+        }
+    }
+
+    /* Romantic Photo Animation */
+    .photo-container {
+        margin-top: 30px;
+        opacity: 0;
+        transform: scale(0.8);
+        animation: revealPhoto 3s ease forwards 4.5s,
+                   float 4s ease-in-out infinite 7.5s;
+    }
+
+    .photo-container img {
+        width: 260px;
+        border-radius: 20px;
+        box-shadow: 0 0 40px rgba(255, 0, 90, 0.8);
+        transition: transform 0.5s ease;
+    }
+
+    .photo-container img:hover {
+        transform: scale(1.05);
+    }
+
+    @keyframes revealPhoto {
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .message {
+        margin-top: 20px;
+        font-size: 22px;
+        opacity: 0;
+        transition: opacity 2s ease-in-out;
+    }
+
+    .show {
+        opacity: 1;
+    }
+</style>
+</head>
+
+<body onclick="playMusic()">
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="audio/you.mp3" type="audio/mpeg">
+</audio>
+
+<h1>💖 Happy Valentine's Day 💖</h1>
+<div class="typing">Scarlet Luna Lazarte</div>
+
+<div class="photo-container">
+    <img src="image/scarlet.jpg" alt="Scarlet">
+</div>
+
+<div class="message" id="loveMessage">
+    I LOVE YOU SOO MUCHHH, MY BABYYY ❤️
+</div>
+
+<script>
+    const music = document.getElementById("bgMusic");
+
+    function playMusic() {
+        music.volume = 0;
+        music.play();
+
+        // Smooth fade-in
+        let fade = setInterval(() => {
+            if (music.volume < 0.9) {
+                music.volume += 0.05;
+            } else {
+                clearInterval(fade);
+            }
+        }, 200);
+    }
+
+    // Try autoplay
+    window.onload = function() {
+        music.play().then(() => {
+            music.volume = 0;
+            let fade = setInterval(() => {
+                if (music.volume < 0.9) {
+                    music.volume += 0.05;
+                } else {
+                    clearInterval(fade);
+                }
+            }, 200);
+        }).catch(() => {
+            console.log("Click anywhere to start music 🎵");
+        });
+    };
+
+    setTimeout(() => {
+        document.getElementById("loveMessage").classList.add("show");
+    }, 7000);
+</script>
+
+</body>
+</html>
